@@ -1,6 +1,7 @@
 import pygame
-from pygame import event,display,image,Clock
+from pygame import event,display,image,Clock,time
 from pygame.sprite import Group
+from pygame.event import Event
 from os.path import join
 from random import randint
 
@@ -32,16 +33,17 @@ for _ in range(STAR_COUNT):
     star.rect.center = (randint(0,DISPLAY_WIDTH),randint(0,DISPLAY_HEIGHT))
 
 
+#Meteor event
+meteor_event:Event = Event(event.custom_type())
+meteor_spwan_time = 2 #in second
+time.set_timer(meteor_event, meteor_spwan_time * 1000 ) # multiplied with 1000 to change from millisec to sec
+
 #Meteor
 meteor_res_path = join("images","meteor.png")
 meteor_sruf = image.load(meteor_res_path).convert_alpha()
 meteor_rect = meteor_sruf.get_frect()
 meteor_rect.center = display_rect.center
 
-#Laser
-laser_res_path = join("images","laser.png")
-laser_surf = image.load(laser_res_path).convert_alpha()
-laser_rect = laser_surf.get_frect()
 
 #Player
 player:Player = Player(all_sprites)
@@ -57,6 +59,10 @@ while running:
     for input in event.get():
         if input.type == pygame.QUIT:
             running = False
+        if input.type == meteor_event.type:
+            pass
+        if input.type == player.laser_shoot_event.type:
+            player.can_shoot = True
 
     all_sprites.update(delta_time)
 
