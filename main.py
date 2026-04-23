@@ -9,9 +9,8 @@ pygame.init()
 from player import Player
 from star import Star
 from meteor import Meteor
-from Animatioin import Explosion
+from animation import Explosion
 import settings
-from audio_player import Audio_Player
 from settings import DISPLAY_HEIGHT,DISPLAY_WIDTH,WINDOW_NAME,BG_COLOR
 
 
