@@ -1,6 +1,5 @@
 from pygame.sprite import Group
-from pygame.font import Font
-from pygame import font
+from audio_player import Audio_Player
 
 
 
@@ -19,4 +18,8 @@ laser_sprites:Group = Group()
 meteor_sprites:Group = Group()
 
 
-text_font:Font = Font(join("images","Oxanium-Bold.ttf"),40)
+"""Audio player"""
+master_volume:float = 0.05
+
+audio:Audio_Player = Audio_Player()
+audio.set_master_volume(volume=master_volume)

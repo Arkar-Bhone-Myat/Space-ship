@@ -46,12 +46,21 @@ class Player(Sprite):
         #Player drawing
         if self.direction:
             self.rect.center += self.direction.normalize() * self.speed * delta_time
+        
         if recent_keys[pygame.K_SPACE] and self.can_shoot:
             laser:Laser = Laser(settings.all_sprites,settings.laser_sprites)
             laser.rect.midbottom = self.rect.midtop
             self.can_shoot = False
             time.set_timer(self.laser_shoot_event,int(self.laser_shoot_cooldown_time * 1000),1) #multiplied with 1000 to convert milisec to sec
 
+        if self.rect.right > settings.DISPLAY_WIDTH:
+            self.rect.right = settings.DISPLAY_WIDTH
+        if self.rect.left < 0:
+            self.rect.left = 0
+        if self.rect.top < 0:
+            self.rect.top = 0
+        if self.rect.bottom > settings.DISPLAY_HEIGHT:
+            self.rect.bottom = settings.DISPLAY_HEIGHT
 
 class Laser(Sprite):
 
@@ -64,6 +73,7 @@ class Laser(Sprite):
         super().__init__(*sprite_groups)
         self.image:Surface = Laser._image.convert_alpha()
         self.rect:FRect = self.image.get_frect()
+        settings.audio.laser_sound.play()
 
     def update(self, delta_time)-> None:
         self.rect.centery -= 400 * delta_time
